@@ -22,7 +22,7 @@
 #include <iostream>
 #include <string>
 
-#include "rrcp_helper.hpp"
+#include "rrcp/rrcp_helper.hpp"
 
 using boost::asio::ip::tcp;
 

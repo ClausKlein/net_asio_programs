@@ -6,8 +6,8 @@
 
 #define DEBUG
 
-#include "rrcp_helper.hpp"
-#include "rrcp_message.hpp"
+#include "rrcp/rrcp_helper.hpp"
+#include "rrcp/rrcp_message.hpp"
 
 namespace ut = boost::ut;
 
