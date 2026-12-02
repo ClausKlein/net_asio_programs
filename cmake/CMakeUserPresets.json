@@ -1,8 +1,8 @@
 {
-  "version": 9,
+  "version": 10,
   "cmakeMinimumRequired": {
     "major": 3,
-    "minor": 30,
+    "minor": 31,
     "patch": 0
   },
   "include": [
@@ -14,6 +14,7 @@
       "configurePreset": "debug",
       "configuration": "Debug",
       "targets": [
+        "all_verify_interface_header_sets",
         "all"
       ]
     },

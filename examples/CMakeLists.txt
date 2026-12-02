@@ -1,17 +1,19 @@
-cmake_minimum_required(VERSION 3.25...4.2)
+cmake_minimum_required(VERSION 3.30...4.5)
 
 project(Base64-examples VERSION 0.1.1 LANGUAGES CXX)
 
 find_package(Threads)
 
-find_package(Poco 1.14 COMPONENTS Foundation REQUIRED)
+if(NOT TARGET Poco::Foundation)
+    find_package(Poco 1.15.4 EXACT COMPONENTS Foundation REQUIRED)
+endif()
 
 if(NOT TARGET Boost::headers)
     find_package(Boost)
 endif()
 
 if(NOT TARGET fmt::fmt-header-only)
-    find_package(fmt 12 REQUIRED HINTS $ENV{HOME}/.local)
+    find_package(fmt 12.2.1 EXACT REQUIRED HINTS $ENV{HOME}/.local)
 endif()
 
 enable_testing()
