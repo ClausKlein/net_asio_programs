@@ -10,10 +10,10 @@
  * Modernized from Claus Klein and ChatGPT
  ***/
 
+#include <boost/asio.hpp>
 #include <fmt/format.h>
 
 #include <atomic>
-#include <boost/asio.hpp>
 #include <chrono>
 #include <cstdlib>
 #include <format>

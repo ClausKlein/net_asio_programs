@@ -10,9 +10,9 @@
  * Moderniced from Claus Klein and ChatGPT
  ***/
 
+#include <boost/algorithm/string/trim.hpp>
 #include <fmt/format.h>
 
-#include <boost/algorithm/string/trim.hpp>
 #include <chrono>
 #include <cstdlib>
 #include <cxxopts.hpp>

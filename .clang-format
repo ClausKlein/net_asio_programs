@@ -4,7 +4,7 @@ IndentWidth: 2
 UseTab: Never
 ---
 Language: Cpp
-Standard: c++17
+Standard: c++23
 # Standard: Auto
 AlignAfterOpenBracket: false
 AlignEscapedNewlinesLeft: true
@@ -19,3 +19,18 @@ SortIncludes: true
 AlignTrailingComments: false
 
 SpacesInAngles: true
+#
+IncludeBlocks:   Regroup
+IncludeCategories:
+  - Regex:           '^"(llvm|llvm-c|clang|clang-c)/'
+    Priority:        2
+  - Regex: '^<(Poco|magic_enum|asio|doctest|zmqpp|boost|gtest|gmock|fmt|json|openssl)/'
+    Priority:        3
+  - Regex:           '<[[:alnum:]_./]+>'
+    Priority:        4
+# all other headers first!
+  - Regex:           '.*'
+    Priority:        1
+IncludeIsMainRegex: '(_test)?$'
+#
+---

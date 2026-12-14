@@ -12,9 +12,8 @@
  * Moderniced from Claus Klein and ChatGPT
  ***/
 
-#include <fmt/format.h>
+#include "rrcp_helper.hpp"
 
-#include <atomic>
 #include <boost/algorithm/string/predicate.hpp>  // for starts_with
 #include <boost/algorithm/string/trim.hpp>  // for trim_left, trim_right
 #include <boost/asio/buffer.hpp>
@@ -28,6 +27,9 @@
 #include <boost/asio/write.hpp>
 #include <boost/signals2/signal.hpp>
 #include <boost/system/error_code.hpp>
+#include <fmt/format.h>
+
+#include <atomic>
 #include <chrono>
 #include <deque>
 #include <functional>
@@ -36,8 +38,6 @@
 #include <thread>
 #include <unordered_map>
 #include <utility>
-
-#include "rrcp_helper.hpp"
 
 namespace rrcp
 {

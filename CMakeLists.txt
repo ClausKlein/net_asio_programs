@@ -6,11 +6,29 @@ project(RRCP-client VERSION 0.2.0.2 LANGUAGES CXX C)
 
 find_package(Threads)
 
-set(BOOST_INCLUDE_LIBRARIES algorithm asio beast signals2)
+option(
+    BOOST_USE_MODULES
+    "Do build with CXX_MODULES if possible"
+    ${PROJECT_IS_TOP_LEVEL}
+)
+
+set(BOOST_INCLUDE_LIBRARIES
+    algorithm
+    asio
+    any
+    lexical_cast
+    serialization
+    signals2
+)
 
 # see too: https://cmake.org/cmake/help/latest/module/FindBoost.html
 set(Boost_DEBUG ON)
-find_package(Boost CONFIG) # XXX COMPONENTS ${BOOST_INCLUDE_LIBRARIES} HINTS $ENV{HOME}/.local)
+find_package(
+    Boost
+    CONFIG
+    COMPONENTS ${BOOST_INCLUDE_LIBRARIES}
+    HINTS $ENV{HOME}/.local
+)
 if(Boost_FOUND)
     set(BOOST_LIBRARIES Boost::headers)
 else()
@@ -25,8 +43,9 @@ else()
         #
         cpmaddpackage(
           NAME boost-cmake
-          VERSION 1.92.0.3
-          GIT_TAG v1.92.0-rc3
+          VERSION 1.92.0.4
+          GIT_TAG v1.92.0-rc4
+          GIT_SHALLOW ON
           GITHUB_REPOSITORY ClausKlein/boost-cmake
           EXCLUDE_FROM_ALL NO
           SYSTEM YES
@@ -34,13 +53,16 @@ else()
     endif()
 endif()
 
+option(FMT_MODULE "Build a module library." ${PROJECT_IS_TOP_LEVEL})
+set(FMT_INSTALL ON)
+
 include(FetchContent)
 
 FetchContent_Declare(
     cxxopts
-    GIT_REPOSITORY https://github.com/jarro2783/cxxopts
     GIT_TAG v3.3.1
     GIT_SHALLOW ON
+    GIT_REPOSITORY https://github.com/jarro2783/cxxopts
     EXCLUDE_FROM_ALL
     SYSTEM
     FIND_PACKAGE_ARGS 3.3.1 HINTS $ENV{HOME}/.local
@@ -48,12 +70,12 @@ FetchContent_Declare(
 
 FetchContent_Declare(
     fmt
-    GIT_TAG 12.2.1
-    GIT_REPOSITORY https://github.com/fmtlib/fmt.git
+    GIT_TAG main
     GIT_SHALLOW ON
+    GIT_REPOSITORY https://github.com/fmtlib/fmt.git
     EXCLUDE_FROM_ALL
     SYSTEM
-    FIND_PACKAGE_ARGS 12.2.1 NAMES fmt HINTS $ENV{HOME}/.local
+    # TODO: FIND_PACKAGE_ARGS 12.2.2 EXACT NAMES fmt HINTS $ENV{HOME}/.local
 )
 
 FetchContent_Declare(
@@ -97,12 +119,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # ---- code coverage ----
 
 option(BUILD_TESTING "Build ctest" ${PROJECT_IS_TOP_LEVEL})
-option(BUILD_EXAMPLES "Compile examples too" OFF)
-option(
-    ENABLE_TEST_COVERAGE
-    "Compile with test-coverage flags"
-    ${PROJECT_IS_TOP_LEVEL}
-)
+option(BUILD_EXAMPLES "Compile examples too" ${PROJECT_IS_TOP_LEVEL})
+option(ENABLE_TEST_COVERAGE "Compile with test-coverage flags" NO)
 if(UNIX AND ENABLE_TEST_COVERAGE AND CMAKE_BUILD_TYPE STREQUAL Debug)
     message(WARNING "ENABLE_TEST_COVERAGE is set!")
     add_compile_options(-O0 -g -fprofile-arcs -ftest-coverage)
@@ -210,26 +228,6 @@ add_test(
         --timeout 9
 )
 
-if(BUILD_EXAMPLES AND NOT ENABLE_TEST_COVERAGE)
-    add_executable(
-        blocking_tcp_echo_client
-        examples/blocking_tcp_echo_client.cpp
-    )
-    target_link_libraries(blocking_tcp_echo_client PRIVATE rrcp::helper)
-    do_test(blocking_tcp_echo_client --help Usage)
-
-    add_executable(rrcp_client examples/rrcp_client.cpp)
-    target_link_libraries(rrcp_client PRIVATE rrcp::helper)
-    do_test(rrcp_client --help Usage)
-
-    add_executable(timer examples/timer.cpp)
-    target_link_libraries(
-        timer
-        PUBLIC Threads::Threads ${BOOST_LIBRARIES} fmt::fmt-header-only
-    )
-    add_test(NAME timer COMMAND timer)
-endif()
-
 # ---- theadsafe rrcp client class usage examples main  ----
 
 add_executable(rrcp_async_tcp_client_threadsafe rrcp_async_tcp_client.cpp)
@@ -281,7 +279,7 @@ if(BUILD_TESTING)
     add_subdirectory(tests)
 endif()
 
-if(APPLE AND BUILD_EXAMPLES)
+if(BUILD_EXAMPLES)
     FetchContent_MakeAvailable(poco)
     add_subdirectory(examples)
 endif()

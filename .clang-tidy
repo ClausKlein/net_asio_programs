@@ -1,13 +1,15 @@
 ---
 Checks: "-*,\
 bugprone-*,\
-bugprone-reserved-identifier,\
+-bugprone-reserved-identifier,\
 -bugprone-exception-escape,\
 -bugprone-unused-return-value,\
 boost-*,\
 -boost-use-ranges,\
 cert-*,\
 -cert-err33-c,\
+-cert-dcl37-c,\
+-cert-dcl51-cpp,\
 -cert-err58-cpp,\
 clang-analyzer-*,\
 -clang-analyzer-unix.BlockInCriticalSection,\
@@ -18,6 +20,7 @@ cppcoreguidelines-*,\
 -cppcoreguidelines-narrowing-conversions,\
 -cppcoreguidelines-owning-memory,\
 -cppcoreguidelines-prefer-member-initializer,\
+-cppcoreguidelines-pro-bounds-avoid-unchecked-container-access,\
 -cppcoreguidelines-pro-bounds-pointer-arithmetic,\
 -cppcoreguidelines-pro-type-reinterpret-cast,\
 hicpp-*,\

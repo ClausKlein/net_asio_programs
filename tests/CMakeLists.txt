@@ -1,5 +1,7 @@
 include(FetchContent)
 
+set(BOOST_UT_DISABLE_MODULE NO)
+
 # we use boost::ut
 FetchContent_Declare(
     ut

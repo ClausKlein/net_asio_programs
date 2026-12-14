@@ -31,7 +31,7 @@ export CMAKE_PREFIX_PATH:=$(CURDIR)/stagedir:${CMAKE_PREFIX_PATH}
 
 CPPFILES:=$(shell git ls-files ::*.cpp | grep -vw tests)
 
-PRESET?=debug
+PRESET?=release
 _build_path:=build/$(PRESET)
 
 .PHONY: all ctest check check-examples clean distclean format
@@ -119,11 +119,12 @@ ctest: all  ## Run ctest --repeat-until-fail 9 ...
 	ctest --test-dir $(_build_path) --output-on-failure -R 'rrcp_async_tcp_client_threadsafe-test$$' --repeat-until-fail 9
 	gcovr
 
-format: .clang-format  ## Format all files with pre-commit
-	-codespell
-	git ls-files ::*.cpp ::*.hpp ::*.json | xargs clang-format -i
-	git ls-files ::*CMakeLists.txt ::*.cmake | xargs gersemi -i --no-warn-about-unknown-commands
-	git ls-files ::*.py | xargs black
+format: distclean  ## Format all files with pre-commit
+	pre-commit run --all
+	# -codespell
+	# git ls-files ::*.cpp ::*.hpp ::*.json | xargs clang-format -i
+	# git ls-files ::*CMakeLists.txt ::*.cmake | xargs gersemi -i --no-warn-about-unknown-commands
+	# git ls-files ::*.py | xargs black
 
 # Helper targets
 .PHONY: env info

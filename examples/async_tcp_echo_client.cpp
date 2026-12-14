@@ -10,13 +10,15 @@
  * Moderniced from Claus Klein and ChatGPT
  ***/
 
-#include <fmt/format.h>
+#include "rrcp/rrcp_helper.hpp"
 
-#include <atomic>
 #include <boost/algorithm/string/trim.hpp>
 #include <boost/asio.hpp>
 #include <boost/asio/steady_timer.hpp>
 #include <boost/system/error_code.hpp>
+#include <fmt/format.h>
+
+#include <atomic>
 #include <chrono>
 #include <cstdlib>
 #include <cstring>
@@ -27,8 +29,6 @@
 #include <memory>
 #include <string>
 #include <thread>
-
-#include "rrcp/rrcp_helper.hpp"
 
 using boost::asio::ip::tcp;
 using namespace std::chrono_literals;

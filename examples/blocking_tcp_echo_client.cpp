@@ -9,6 +9,8 @@
 //
 // Moderniced from Claus Klein and ChatGPT
 
+#include "rrcp/rrcp_helper.hpp"
+
 #include <boost/algorithm/string/trim.hpp>  // for trim_right
 #include <boost/asio/buffer.hpp>
 #include <boost/asio/connect.hpp>
@@ -17,12 +19,11 @@
 #include <boost/asio/read_until.hpp>
 #include <boost/asio/write.hpp>
 #include <boost/system/error_code.hpp>
+
 #include <cstdlib>
 #include <exception>
 #include <iostream>
 #include <string>
-
-#include "rrcp/rrcp_helper.hpp"
 
 using boost::asio::ip::tcp;
 

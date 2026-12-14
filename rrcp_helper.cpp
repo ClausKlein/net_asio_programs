@@ -1,9 +1,9 @@
 #include "rrcp/rrcp_helper.hpp"
 
-#include <fmt/format.h>
-
 #include <boost/algorithm/string/predicate.hpp>  // for starts_with
 #include <boost/algorithm/string/trim.hpp>  // for trim_left, trim_right
+#include <fmt/format.h>
+
 #include <iostream>
 #include <stdexcept>
 #include <string>

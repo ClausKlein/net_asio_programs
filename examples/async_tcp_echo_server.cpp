@@ -9,11 +9,12 @@
 //
 // Moderniced from Claus Klein and ChatGPT
 
-#include <algorithm>
-#include <array>
 #include <boost/asio/signal_set.hpp>
 #include <boost/asio/ts/buffer.hpp>
 #include <boost/asio/ts/internet.hpp>
+
+#include <algorithm>
+#include <array>
 #include <csignal>
 #include <cstdlib>
 #include <iostream>

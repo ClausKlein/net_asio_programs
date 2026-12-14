@@ -9,6 +9,8 @@
 #ifndef RRCP_MESSAGE_HPP
 #define RRCP_MESSAGE_HPP
 
+#include "rrcp_helper.hpp"
+
 #include <fmt/format.h>
 
 #include <algorithm>
@@ -17,8 +19,6 @@
 #include <cstring>
 #include <string>
 #include <string_view>
-
-#include "rrcp_helper.hpp"
 
 using namespace rrcp;
 
