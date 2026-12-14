@@ -15,10 +15,9 @@ option(
 set(BOOST_INCLUDE_LIBRARIES
     algorithm
     asio
-    any
-    lexical_cast
-    serialization
+    beast
     signals2
+    # CXX_MODULES: any lexical_cast pfr ...
 )
 
 # see too: https://cmake.org/cmake/help/latest/module/FindBoost.html

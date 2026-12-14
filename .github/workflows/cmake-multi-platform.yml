@@ -58,7 +58,7 @@ jobs:
 
     steps:
       - name: Checkout source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       # # see https://github.com/marketplace/actions/enable-developer-command-prompt
       - uses: ilammy/msvc-dev-cmd@v1

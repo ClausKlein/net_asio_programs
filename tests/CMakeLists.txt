@@ -44,7 +44,7 @@ target_sources(
 # target_link_libraries(
 #     rrcp.helper
 #     PUBLIC
-#         Boost::headers # Not needed: PUBLIC Boost::beast
+#         Boost::headers # NOTE: Not needed, but used via headers! PUBLIC Boost::beast
 # )
 
 add_executable(RRCP-test RRCP-test.cpp)
