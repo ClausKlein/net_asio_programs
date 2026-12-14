@@ -9,7 +9,7 @@ find_package(Threads)
 option(
     BOOST_USE_MODULES
     "Do build with CXX_MODULES if possible"
-    ${PROJECT_IS_TOP_LEVEL}
+    OFF
 )
 
 set(BOOST_INCLUDE_LIBRARIES
@@ -52,7 +52,7 @@ else()
     endif()
 endif()
 
-option(FMT_MODULE "Build a module library." ${PROJECT_IS_TOP_LEVEL})
+option(FMT_MODULE "Build a module library." OFF)
 set(FMT_INSTALL ON)
 
 include(FetchContent)

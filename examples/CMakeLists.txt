@@ -70,7 +70,7 @@ if(APPLE)
     # TODO(CK): do_test(blocking_tcp_echo_server port Usage)
 endif()
 
-if(TARGET fmt::fmt-module)
+if(TARGET fmt::fmt-module AND TARGET Boost::headers)
     add_executable(timer timer.cpp)
     target_link_libraries(
         timer
