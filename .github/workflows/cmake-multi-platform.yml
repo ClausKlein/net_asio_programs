@@ -58,13 +58,12 @@ jobs:
 
     steps:
       - name: Checkout source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       # # see https://github.com/marketplace/actions/enable-developer-command-prompt
       - uses: ilammy/msvc-dev-cmd@v1
         if: matrix.os == 'windows-latest'
         with:
-          vsversion: 2022
           arch: x64
 
       - name: Workflow preset ${{ matrix.preset }}-${{ matrix.build_type }}
@@ -72,4 +71,5 @@ jobs:
           CC: ${{ matrix.c_compiler }}
           CXX: ${{ matrix.cpp_compiler }}
         run: |
+          cmake --version
           cmake --workflow --preset ${{ matrix.preset }}-${{ matrix.build_type }}

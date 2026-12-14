@@ -22,7 +22,7 @@ jobs:
       image: ghcr.io/mattkretz/cplusplus-ci/gcc${{ matrix.version }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
@@ -34,7 +34,7 @@ jobs:
         uses: aminya/setup-cpp@v1
         with:
           # compiler: gnu-${{ matrix.version }}
-          cmake: 4.1.2
+          cmake: 4.5.1
           ninja: 1.13.0
           gcovr: true
 

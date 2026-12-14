@@ -7,14 +7,17 @@
 // Distributed under the Boost Software License, Version 1.0. (See accompanying
 // file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
 //
-// Moderniced from Claus Klein and ChatGPT
-
-#include <fmt/format.h>
+// Modernized from Claus Klein and ChatGPT
 
 #include <boost/asio/io_context.hpp>
 #include <boost/asio/steady_timer.hpp>
-#include <functional>
-#include <iostream>
+
+// TODO: what if already included from an other header?
+// XXX #include <fmt/format.h>
+
+import fmt;
+
+import std;
 
 class printer
 {
@@ -23,21 +26,19 @@ class printer
  public:
   explicit printer(boost::asio::io_context& io) : timer_(io, boost::asio::chrono::seconds(1))
   {
-    // cpp11: timer_.async_wait(std::bind(&printer::print, this));
     timer_.async_wait([this](const boost::system::error_code& /*ec*/) { print(); });
   }
 
-  ~printer() { std::cout << "Final count is " << count_ << '\n'; }
+  ~printer() { fmt::print("Final count is {}\n", count_); }
 
   void print()
   {
     if (count_ < kMaxCount)
     {
-      std::cout << count_ << '\n';
+      fmt::print("{}\n", count_);
       ++count_;
 
       timer_.expires_at(timer_.expiry() + boost::asio::chrono::milliseconds(100));
-      // cpp11: timer_.async_wait(std::bind(&printer::print, this));
       timer_.async_wait([this](const boost::system::error_code& /*ec*/) { print(); });
     }
   }
@@ -57,7 +58,7 @@ auto main() -> int
   }
   catch (const std::exception& e)
   {
-    fmt::print("Error: {}\n", e.what());
+    fmt::print(stderr, "Error: {}\n", e.what());
     return EXIT_FAILURE;
   }
 

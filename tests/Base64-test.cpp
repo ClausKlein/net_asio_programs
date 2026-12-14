@@ -9,12 +9,7 @@ Input data with encoding errors (e.g., incorrect encoding scheme)
 By covering these edge cases, you can ensure that your base64 class is robust and reliable.
 ***/
 
-#include "Base64.hpp"
-
-extern "C"
-{
-  // #include "base64.h"
-}
+#include "rrcp/Base64.hpp"
 
 #include <fmt/format.h>
 #include <gtest/gtest.h>
@@ -39,7 +34,7 @@ struct testpattern_t
 {
   const char* bin_;
   const char* encoded_;
-} testpattern[] = {  //
+} testpattern[] = {//
     {"", ""},  //
     {"f", "Zg=="},  //
     {"fo", "Zm8="},  //

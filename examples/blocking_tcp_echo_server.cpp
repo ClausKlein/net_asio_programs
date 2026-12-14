@@ -9,13 +9,14 @@
 //
 // Moderniced from Claus Klein and ChatGPT
 
-#include <array>
 #include <boost/asio/buffer.hpp>
 #include <boost/asio/error.hpp>
 #include <boost/asio/io_context.hpp>
 #include <boost/asio/ip/tcp.hpp>
 #include <boost/asio/write.hpp>
 #include <boost/system/system_error.hpp>
+
+#include <array>
 #include <cstdlib>
 #include <exception>
 #include <iostream>

@@ -9,52 +9,52 @@
 // SPDX-License-Identifier:	BSL-1.0
 //
 
-#include <fstream>
-#include <iostream>
-
 #include "Poco/Base64Encoder.h"
 #include "Poco/StreamCopier.h"
 
-using Poco::Base64Encoder;
-using Poco::StreamCopier;
+import std;
 
-int main(int argc, char** argv)
+auto main(int argc, char** argv) -> int
 {
   if (argc < 2)
   {
-    std::cerr << "usage: " << argv[0] << ": <input_file> <output_file>" << std::endl
-              << "       read <input_file>, base64-encode it and write the result to <output_file>" << std::endl
-              << "       read from stdin if <input_file> is '-', decode it and write the result to stdout" << std::endl;
+    std::println(std::cerr,
+        "usage: {}: <input_file> <output_file>\n"
+        "       read <input_file>, base64-encode it and write the result to <output_file>\n"
+        "       read from stdin if <input_file> is '-', decode it and write the result to stdout",
+        *argv);
     return 1;
   }
 
-  if (argv[1] == std::string("-"))
+  const std::span args{argv, static_cast< std::size_t >(argc)};
+
+  if (args[1] == std::string("-"))
   {
-    Base64Encoder encoder(std::cout);
-    StreamCopier::copyStream(std::cin, encoder);
+    Poco::Base64Encoder encoder(std::cout);
+    Poco::StreamCopier::copyStream(std::cin, encoder);
   }
   else
   {
-    std::ifstream istr(argv[1], std::ios::binary);
+    std::ifstream istr(args[1], std::ios::binary);
     if (!istr)
     {
-      std::cerr << "cannot open input file: " << argv[1] << std::endl;
+      std::println(std::cerr, "cannot open input file: {}", args[1]);
       return 2;
     }
 
-    std::ofstream ostr(argv[2]);
+    std::ofstream ostr(args[2]);
     if (!ostr)
     {
-      std::cerr << "cannot open output file: " << argv[2] << std::endl;
+      std::println(std::cerr, "cannot open output file: {}", args[2]);
       return 3;
     }
 
-    Base64Encoder encoder(ostr);
-    StreamCopier::copyStream(istr, encoder);
+    Poco::Base64Encoder encoder(ostr);
+    Poco::StreamCopier::copyStream(istr, encoder);
 
     if (!ostr)
     {
-      std::cerr << "error writing output file: " << argv[2] << std::endl;
+      std::println(std::cerr, "error writing output file: {}", args[2]);
       return 4;
     }
   }

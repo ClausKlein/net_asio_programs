@@ -1,7 +1,11 @@
-*.log
 .*swp
+.cache/
+.init
+*.log
 /CMakeUserPresets.json
-CODEOWNERS
+/compile_commands.json
 build/
+CODEOWNERS
 coverage/*
+stagedir/
 tags
